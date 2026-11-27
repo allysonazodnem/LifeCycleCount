@@ -2,15 +2,19 @@ package com.example.loginapp;
 
 import android.os.Bundle;
 import android.util.Log;
-import androidx.appcompat.app.AppCompatActivity;
 import android.widget.TextView;
 import android.widget.Button;
+import android.widget.EditText;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
-    private static final String TAG = "Mendoza";
-    private int count = 0;
-    private TextView countText;
 
+    private static final String TAG = "Mendoza";
+
+    private EditText emailInput;
+    private TextView statusText;
+    private Button registerButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,25 +23,19 @@ public class MainActivity extends AppCompatActivity {
 
         Log.d(TAG, "onCreate");
 
-        countText = findViewById(R.id.count_text);
-        Button countButton = findViewById(R.id.count_button);
+        emailInput = findViewById(R.id.email_input);
+        statusText = findViewById(R.id.status_text);
+        registerButton = findViewById(R.id.register_button);
 
-        if (savedInstanceState != null) {
-            count = savedInstanceState.getInt("count");
-        }
+        registerButton.setOnClickListener(v -> {
+            String email = emailInput.getText().toString().trim();
 
-        countText.setText("Allyson's Count: " + count);
-
-        countButton.setOnClickListener(v -> {
-            count++;
-            countText.setText("Allyson's Count: " + count);
+            if (email.isEmpty()) {
+                statusText.setText("Enter your student email first.");
+            } else {
+                statusText.setText("Registered: " + email);
+            }
         });
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putInt("count", count);
     }
 
     @Override
@@ -49,29 +47,30 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        Log.d(TAG,"onResume");
+        Log.d(TAG, "onResume");
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        Log.d(TAG,"onPause");
+        Log.d(TAG, "onPause");
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        Log.d(TAG,"onStop");
+        Log.d(TAG, "onStop");
     }
 
     @Override
     protected void onRestart() {
         super.onRestart();
-        Log.d(TAG,"onRestart");
+        Log.d(TAG, "onRestart");
     }
+
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        Log.d(TAG,"onDestroy");
+        Log.d(TAG, "onDestroy");
     }
 }

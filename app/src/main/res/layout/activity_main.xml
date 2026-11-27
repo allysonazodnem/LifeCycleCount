@@ -3,19 +3,42 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
     android:padding="16dp">
 
     <TextView
-        android:id="@+id/count_text"
+        android:id="@+id/event_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tech 2026 Registration"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/email_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Allyson's Count: 1"
-        android:textSize="24sp" />
+        android:text="Email address"
+        android:labelFor="@id/email_input" />
+
+    <EditText
+        android:id="@+id/email_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="name@example.com"
+        android:inputType="textEmailAddress" />
 
     <Button
-        android:id="@+id/count_button"
-        android:layout_width="wrap_content"
+        android:id="@+id/register_button"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Increase My Count" />
+        android:layout_marginTop="12dp"
+        android:text="REGISTER" />
+
+    <TextView
+        android:id="@+id/status_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="(Status message appears here)" />
+
 </LinearLayout>
